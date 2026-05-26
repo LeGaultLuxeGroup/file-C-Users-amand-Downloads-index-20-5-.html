@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Amanda LeGault Brand Palette */
+  --navy: #0F1F3D;
+  --navy-2: #162844;
+  --navy-3: #1E3459;
+  --navy-4: #243E6A;
+  --navy-muted: rgba(15,31,61,.06);
+  --cream: #F9F6F1;
+  --cream-2: #F1EDE4;
+  --cream-3: #E8E1D5;
+  --cream-4: #DDD4C5;
+  --gold: #C49A3C;
+  --gold-2: #D4AE62;
+  --gold-3: #E8CA8E;
+  --gold-bg: rgba(196,154,60,.08);
+  --white: #FFFFFF;
+  --text-body: #3A4558;
+  --text-muted: #7A849A;
+  --text-soft: #A0AAB8;
+  --danger: #C84B3A;
+
+  /* Semantic tokens */
+  --background: var(--cream);
+  --foreground: var(--navy);
+  --card: var(--white);
+  --card-foreground: var(--navy);
+  --popover: var(--white);
+  --popover-foreground: var(--navy);
+  --primary: var(--navy);
+  --primary-foreground: var(--white);
+  --secondary: var(--gold);
+  --secondary-foreground: var(--white);
+  --muted: var(--cream-2);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--gold-bg);
+  --accent-foreground: var(--gold);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--white);
+  --border: var(--cream-3);
+  --input: var(--cream);
+  --ring: var(--gold);
+
+  /* Spacing */
+  --section-pad: clamp(72px, 10vw, 112px);
+  --gutter: clamp(20px, 5vw, 28px);
+  --max: 520px;
+
+  /* Radius */
+  --radius: 8px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 12px rgba(15,31,61,.07), 0 8px 32px rgba(15,31,61,.05);
+  --shadow-card-hover: 0 8px 28px rgba(15,31,61,.14), 0 24px 56px rgba(15,31,61,.09);
+  --shadow-nav: 0 1px 0 rgba(15,31,61,.08), 0 4px 24px rgba(15,31,61,.06);
+}
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-navy-3: var(--navy-3);
+  --color-cream: var(--cream);
+  --color-cream-2: var(--cream-2);
+  --color-cream-3: var(--cream-3);
+  --color-gold: var(--gold);
+  --color-gold-2: var(--gold-2);
+  --color-gold-3: var(--gold-3);
+  --color-text-body: var(--text-body);
+  --color-text-muted: var(--text-muted);
+  --color-text-soft: var(--text-soft);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-navy antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* Star shape for reviews */
+.star {
+  width: 14px;
+  height: 14px;
+  background: var(--gold);
+  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 0.8s 0.1s both;
+}
+
+/* Scroll reveal classes */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.d1 { transition-delay: 0.08s; }
+.d2 { transition-delay: 0.16s; }
+.d3 { transition-delay: 0.24s; }
+.d4 { transition-delay: 0.32s; }
